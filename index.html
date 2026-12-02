@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapzone Agency — Agensi Fotografi Magelang</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Editorial Serif & Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FFFFFF',
+            surface: '#FEFCE8',
+            brand: '#FACC15',
+            brandhover: '#EAB308',
+            ink: '#111111',
+            muted: '#4B5563',
+            borderline: '#111111',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Transisi perpindahan halaman SPA */
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Indikator menu navigasi aktif */
+    .nav-item {
+      position: relative;
+      transition: color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background-color: #FACC15;
+      transition: width 0.25s ease;
+    }
+    .nav-item:hover::after,
+    .nav-item.active-nav::after {
+      width: 100%;
+    }
+    .nav-item.active-nav {
+      font-weight: 700;
+    }
+
+    /* Custom scrollbar minimalis */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FACC15;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #111111;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-brand selection:text-ink">
+
+  <!-- ==================== HEADER & NAVIGASI (KONSISTEN DI SEMUA HALAMAN) ==================== -->
+  <header class="w-full bg-canvas sticky top-0 z-30">
+    <!-- Logo / Judul Besar Tengah -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-5 text-center bg-canvas">
+      <button
+        onclick="navigateTo('home')"
+        class="inline-flex flex-col items-center group focus:outline-none cursor-pointer"
+        aria-label="Kembali ke Beranda Snapzone Agency"
+      >
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] font-semibold tracking-tight lowercase text-ink group-hover:opacity-85 transition-opacity">
+          snapzone agency
+        </h1>
+        <span class="mt-1.5 h-1.5 w-16 rounded-full bg-brand block"></span>
+      </button>
+    </div>
+
+    <!-- Garis Horizontal Pembatas Atas & Bawah Menu Navigasi (Sesuai Wireframe) -->
+    <nav aria-label="Navigasi Utama" class="w-full border-t-2 border-b-2 border-ink bg-canvas">
+      <div class="max-w-5xl mx-auto px-3 sm:px-8">
+        <ul class="flex flex-wrap items-center justify-between sm:justify-around gap-y-2 py-3.5 sm:py-4 text-sm sm:text-base font-medium tracking-wide lowercase">
+          <li>
+            <button
+              onclick="navigateTo('home')"
+              data-nav="home"
+              class="nav-item active-nav px-2.5 py-1 cursor-pointer focus:outline-none"
+            >
+              HOME
+            </button>
+          </li>
+          <li>
+            <button
+              onclick="navigateTo('fotografer')"
+              data-nav="fotografer"
+              class="nav-item px-2.5 py-1 cursor-pointer focus:outline-none"
+            >
+              FOTOGRAFER
+            </button>
+          </li>
+          <li>
+            <button
+              onclick="navigateTo('portofolio')"
+              data-nav="portofolio"
+              class="nav-item px-2.5 py-1 cursor-pointer focus:outline-none"
+            >
+              PORTOFOLIO
+            </button>
+          </li>
+          <li>
+            <button
+              onclick="navigateTo('pembelian')"
+              data-nav="pembelian"
+              class="nav-item px-2.5 py-1 cursor-pointer focus:outline-none"
+            >
+              PEMBELIAN
+            </button>
+          </li>
+          <li>
+            <button
+              onclick="navigateTo('about')"
+              data-nav="about"
+              class="nav-item px-2.5 py-1 cursor-pointer focus:outline-none"
+            >
+              ABOUT
+            </button>
+          </li>
+          <li>
+            <!-- Langsung menuju Linktree sesuai catatan wireframe -->
+            <a
+              href="https://linktr.ee/snapzoneagency"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="handleLinktreeClick(event)"
+              class="nav-item inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-brand text-ink font-semibold border border-ink hover:bg-brandhover transition-colors cursor-pointer"
+            >
+              <span>hubungi kami</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA (SPA VIEWS) ==================== -->
+  <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+
+    <!-- 1. TAMPILAN HOME -->
+    <section id="view-home" class="page-section active" aria-labelledby="home-heading">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Kolom Kiri: Headline, Subheadline & 2 Tombol CTA -->
+        <div class="lg:col-span-5 flex flex-col justify-center space-y-6 text-left">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface border border-ink text-xs uppercase tracking-[0.18em] text-ink font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand border border-ink inline-block"></span>
+            Magelang, Jawa Tengah
+          </div>
+
+          <h2 id="home-heading" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.18] tracking-tight text-ink">
+            Menangkap Cerita,<br />
+            <span class="bg-brand px-1.5 rounded-sm box-decoration-clone">Menghidupkan</span> Momen
+          </h2>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-md">
+            Agensi fotografi di Magelang yang siap mengabadikan setiap momen berharga Anda.
+          </p>
+
+          <!-- Dua Tombol Sejajar Sesuai Sketsa Wireframe -->
+          <div class="pt-2 flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <button
+              onclick="navigateTo('portofolio')"
+              class="px-6 py-3 bg-brand text-ink text-sm font-bold tracking-wide border-2 border-ink rounded-lg hover:bg-brandhover transition-colors duration-200 cursor-pointer shadow-[3px_3px_0px_#111111]"
+            >
+              Lihat Karya Kami
+            </button>
+
+            <a
+              href="https://linktr.ee/snapzoneagency"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="handleLinktreeClick(event)"
+              class="px-6 py-3 bg-white text-ink text-sm font-bold tracking-wide border-2 border-ink rounded-lg hover:bg-surface transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>Hubungi Kami</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: 6 Bingkai Foto Staggered / Bertingkat (Sesuai Sketsa Wireframe) -->
+        <div class="lg:col-span-7">
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 items-start pt-2">
+            
+            <!-- Kolom Kolase 1 (Kiri Atas & Kiri Bawah) -->
+            <div class="flex flex-col gap-3 sm:gap-4 mt-6 sm:mt-10">
+              <div
+                onclick="openLightbox(0)"
+                class="group relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+              >
+                <!-- [GANTI FOTO DI SINI: FOTO HOME 1 - Ganti isi atribut src="..." dengan link atau path foto Anda] -->
+                <img
+                  id="home-img-0"
+                  src="DSC_0504.jpg"
+                  alt="Koleksi Foto Home 1"
+                  onerror="this.src='https://placehold.co/400x530/FACC15/111111?text=Foto+Home+1'"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <div
+                onclick="openLightbox(1)"
+                class="group relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+              >
+                <!-- [GANTI FOTO DI SINI: FOTO HOME 2 - Ganti isi atribut src="..." dengan link atau path foto Anda] -->
+                <img
+                  id="home-img-1"
+                  src="dyers-11.jpg"
+                  alt="Koleksi Foto Home 2"
+                  onerror="this.src='https://placehold.co/400x530/FACC15/111111?text=Foto+Home+2'"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <!-- Kolom Kolase 2 (Tengah Atas & Tengah Bawah) -->
+            <div class="flex flex-col gap-3 sm:gap-4">
+              <div
+                onclick="openLightbox(2)"
+                class="group relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+              >
+                <!-- [GANTI FOTO DI SINI: FOTO HOME 3 - Ganti isi atribut src="..." dengan link atau path foto Anda] -->
+                <img
+                  id="home-img-2"
+                  src="dyers-07.jpg"
+                  alt="Koleksi Foto Home 3"
+                  onerror="this.src='https://placehold.co/400x530/FACC15/111111?text=Foto+Home+3'"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <div
+                onclick="openLightbox(3)"
+                class="group relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+              >
+                <!-- [GANTI FOTO DI SINI: FOTO HOME 4 - Ganti isi atribut src="..." dengan link atau path foto Anda] -->
+                <img
+                  id="home-img-3"
+                  src="dyers-14.jpg"
+                  alt="Koleksi Foto Home 4"
+                  onerror="this.src='https://placehold.co/400x530/FACC15/111111?text=Foto+Home+4'"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <!-- Kolom Kolase 3 (Kanan Atas & Kanan Bawah) -->
+            <div class="flex flex-col gap-3 sm:gap-4 mt-3 sm:mt-5">
+              <div
+                onclick="openLightbox(4)"
+                class="group relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+              >
+                <!-- [GANTI FOTO DI SINI: FOTO HOME 5 - Ganti isi atribut src="..." dengan link atau path foto Anda] -->
+                <img
+                  id="home-img-4"
+                  src="IMG-20261001-WA0005.jpg"
+                  alt="Koleksi Foto Home 5"
+                  onerror="this.src='https://placehold.co/400x530/FACC15/111111?text=Foto+Home+5'"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <div
+                onclick="openLightbox(5)"
+                class="group relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+              >
+                <!-- [GANTI FOTO DI SINI: FOTO HOME 6 - Ganti isi atribut src="..." dengan link atau path foto Anda] -->
+                <img
+                  id="home-img-5"
+                  src="P1080378.jpg"
+                  alt="Koleksi Foto Home 6"
+                  onerror="this.src='https://placehold.co/400x530/FACC15/111111?text=Foto+Home+6'"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. TAMPILAN FOTOGRAFER (DOMO & BIMO SAJA + TOMBOL BOOKING SEKARANG) -->
+    <section id="view-fotografer" class="page-section" aria-labelledby="fotografer-heading">
+      <!-- Switcher Talent Fotografer Snapzone Agency (Hanya Domo dan Bimo) -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b-2 border-ink">
+        <div>
+          <h2 id="fotografer-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+            Tim Fotografer Kami
+          </h2>
+          <p class="text-sm text-muted mt-1">Pilih profil fotografer Snapzone Agency di Magelang untuk melihat detail paket &amp; perjalanan visual mereka.</p>
+        </div>
+
+        <div class="inline-flex rounded-lg border-2 border-ink p-1 bg-white shadow-[2px_2px_0px_#111111]">
+          <button
+            onclick="selectPhotographer(0)"
+            data-pg-btn="0"
+            class="pg-tab-btn px-5 py-1.5 text-sm font-bold rounded-md bg-brand text-ink border border-ink transition-colors cursor-pointer"
+          >
+            Domo
+          </button>
+          <button
+            onclick="selectPhotographer(1)"
+            data-pg-btn="1"
+            class="pg-tab-btn px-5 py-1.5 text-sm font-bold rounded-md text-ink hover:bg-surface transition-colors cursor-pointer"
+          >
+            Bimo
+          </button>
+        </div>
+      </div>
+
+      <!-- Layout 2 Kolom Persis Sketsa Wireframe: Kiri Foto Orang, Kanan Detail & Journey -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Sisi Kiri: Bingkai Foto Portrait Orang -->
+        <div class="md:col-span-4 lg:col-span-4">
+          <div class="aspect-[3/4] w-full max-w-sm mx-auto md:mx-0 overflow-hidden rounded-xl border-2 border-ink bg-surface shadow-[5px_5px_0px_#FACC15]">
+            <!-- [FOTO PROFIL FOTOGRAFER DOMO - Ganti atribut data-photo-domo="..." di bawah ini untuk foto Domo] -->
+            <!-- [FOTO PROFIL FOTOGRAFER BIMO - Ganti atribut data-photo-bimo="..." di bawah ini untuk foto Bimo] -->
+            <img
+              id="pg-photo"
+              src="domo....jpg"
+              data-photo-domo="domo....jpg"
+              data-photo-bimo="bimo fiks.jpeg"
+              alt="Foto Fotografer Snapzone Agency"
+              onerror="this.src='https://placehold.co/450x600/FACC15/111111?text=Foto+Fotografer'"
+              class="w-full h-full object-cover transition-all duration-300"
+            />
+          </div>
+        </div>
+
+        <!-- Sisi Kanan: Nama, Harga, Pengalaman, Journey & Tombol Booking Sekarang -->
+        <div class="md:col-span-8 lg:col-span-8 space-y-5 text-ink">
+          <div class="space-y-3 bg-surface p-5 sm:p-6 rounded-xl border-2 border-ink">
+            <div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-1 sm:gap-2 text-base">
+              <span class="font-bold text-ink">Nama:</span>
+              <span id="pg-name" class="font-semibold text-ink">Domo &amp; Portrait Photographer</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-1 sm:gap-2 text-base">
+              <span class="font-bold text-ink">Harga:</span>
+              <span id="pg-price" class="inline-block w-fit px-2.5 py-0.5 rounded bg-brand border border-ink font-bold text-ink">Rp 450.000 / sesi</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-1 sm:gap-2 text-base">
+              <span class="font-bold text-ink">Pengalaman:</span>
+              <span id="pg-exp" class="text-ink/85">3+ Tahun — Dokumentasi Event, Portrait, Street &amp; Wisuda Magelang</span>
+            </div>
+          </div>
+
+          <!-- Teks Journey Persis Sesuai Wireframe -->
+          <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-ink/90 pt-1">
+            <p id="pg-journey-1">
+              <strong class="font-bold text-ink">Journey:</strong> Berawal dari sekadar ketertarikan dan hobi, saya mulai mendalami fotografi lewat pembelajaran di sekolah jurusan multimedia.
+            </p>
+            <p id="pg-journey-2">
+              hingga akhirnya melihat peluang untuk menjadikannya sebuah bisnis freelance.
+            </p>
+            <p id="pg-journey-3">
+              Saya dimaz, fotografi antusias. Saya memiliki style foto yang sangat fleksible dan dapat menyesuaikan keinginan klien!
+            </p>
+            <p id="pg-journey-4">
+              Mulai dari style classic, environmental, candid, lifestyle, surealis, strobist, grunge, hingga experimental dan lainnya.
+            </p>
+          </div>
+
+          <!-- Tombol Booking Sekarang mengarah ke WA Linktree -->
+          <div class="pt-3 flex flex-wrap items-center gap-3">
+            <a
+              href="https://linktr.ee/snapzoneagency"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="handleLinktreeClick(event)"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-brand text-ink text-sm sm:text-base font-bold rounded-lg border-2 border-ink hover:bg-brandhover transition-colors cursor-pointer shadow-[4px_4px_0px_#111111]"
+            >
+              <!-- Ikon WhatsApp / Chat -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>Booking Sekarang</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <span class="text-xs text-muted">Akan diarahkan langsung ke WhatsApp via Linktree resmi kami.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TAMPILAN PORTOFOLIO (GRID 4 KOLOM x 2 BARIS = 8 FOTO SESUAI WIREFRAME) -->
+    <section id="view-portofolio" class="page-section" aria-labelledby="porto-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b-2 border-ink gap-2">
+        <div>
+          <h2 id="porto-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+            Portofolio Pilihan
+          </h2>
+          <p class="text-sm text-muted mt-1">Klik pada foto untuk melihat detail karya dalam ukuran penuh.</p>
+        </div>
+        <span class="inline-block px-3 py-1 bg-brand border border-ink rounded-full text-xs font-bold uppercase tracking-widest text-ink">
+          8 Karya Terkurasi — Magelang
+        </span>
+      </div>
+
+      <!-- Grid 4 Kolom x 2 Baris pada Desktop (2 Kolom di Mobile/Tablet) -->
+      <div id="portfolio-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 1 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(0)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Wedding"
+          data-category="Editorial Portrait"
+          data-location="Magelang"
+          data-desc="Sesi potret editorial sore hari dengan pencahayaan alami hangat di area terbuka Magelang."
+        >
+          <img
+            src="DSC_0504.jpg"
+            alt="Wedding"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+1'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Editorial Portrait</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Wedding</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 2 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(1)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Self Photo"
+          data-category="Self Photo"
+          data-location="Borobudur, Magelang"
+          data-desc="Moment foto sendiri yang menggambarkan termenung "
+        >
+          <img
+            src="dyers-11.jpg"
+            alt="Self Photo"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+2'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Wedding &amp; Candid</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">dyers</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 3 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(2)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Photo Event"
+          data-category="Photo Event"
+          data-location="Kota Magelang"
+          data-desc="Dokumentasi Event Music"
+        >
+          <img
+            src="dyers-07.jpg"
+            alt="Photo Event"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+3'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Graduation Session</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Photo &amp; Event</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 4 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(3)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Photo Self"
+          data-category="Self Photo"
+          data-location="Lereng Merbabu, Magelang"
+          data-desc="Cerita visual seorang mahasiswa yang sedang termenung dengan melihat langit"
+        >
+          <img
+            src="dyers-14.jpg"
+            alt="Melihat langit"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+4'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Couple &amp; Prewedding</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Melihat langit</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 5 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(4)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Self Photo"
+          data-category="Personal Branding"
+          data-location="Studio & Outdoor Magelang"
+          data-desc="Self photo yang menceritakan gaya hidup dan life style seorang mahasiswa."
+        >
+          <img
+            src="IMG-20261001-WA0005.jpg"
+            alt="Self Photo"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+5'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Personal Branding</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Self Photo</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 6 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(5)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Wedding Photo"
+          data-category="Photo Wedding"
+          data-location="Magelang"
+          data-desc="Moment sepasang kekasih yang di tangkap dengan kamera"
+        >
+          <img
+            src="P1080378.jpg"
+            alt="Love Story"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+6'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Event &amp; Stage</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Love &amp; Story</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 7 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(6)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Pagi Hari di Kota Sakura"
+          data-category="Landscape & Travel"
+          data-location="Jepang"
+          data-desc="Sebuah bangunan tradisional di jepang"
+        >
+          <img
+            src="Cuplikan layar 2026-11-27 000907.png"
+            alt="Pagi hari di kota sakura"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+7'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Landscape &amp; Travel</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Pagi hari di kota sakura</h3>
+          </div>
+        </article>
+
+        <!-- [GANTI FOTO DI SINI: PORTOFOLIO 8 - Ganti atribut src="..." pada tag <img> di bawah] -->
+        <article
+          onclick="openLightbox(7)"
+          class="porto-card group relative aspect-square overflow-hidden rounded-lg border-2 border-ink bg-surface cursor-pointer shadow-[3px_3px_0px_#FACC15]"
+          data-title="Cerita Sudut Kota"
+          data-category="Street Documentary"
+          data-location="Jepang"
+          data-desc="Sebuah pameran di salah satu kota jepang"
+        >
+          <img
+            src="Cuplikan layar 2026-11-27 000922.png"
+            alt="Cerita Sudut Kota"
+            onerror="this.src='https://placehold.co/600x600/FACC15/111111?text=Portofolio+8'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4 text-white">
+            <span class="inline-block w-fit px-2 py-0.5 mb-1 rounded bg-brand text-ink text-[10px] uppercase tracking-widest font-bold">Street Documentary</span>
+            <h3 class="font-serif text-sm sm:text-base font-semibold leading-snug">Cerita Sudut Kota</h3>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. TAMPILAN PEMBELIAN (PENJELASAN PROSES PEMESANAN + 1 BINGKAI FOTO ALUR) -->
+    <section id="view-pembelian" class="page-section" aria-labelledby="pembelian-heading">
+      <div class="mb-8 pb-4 border-b-2 border-ink flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-0.5 bg-brand border border-ink rounded-full text-xs font-bold uppercase tracking-widest text-ink mb-2">
+            Panduan Pemesanan — Guidebook Snapzone
+          </span>
+          <h2 id="pembelian-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+            Alur Pemesanan &amp; Pasca-Pemotretan
+          </h2>
+        </div>
+        <p class="text-sm text-muted">10 tahapan lengkap dari masuk website hingga penerimaan hasil final.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Kolom Kiri: Penjelasan Lengkap Alur Pemesanan (Halaman 7 & 8 Guidebook) -->
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <div class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-brand border-2 border-ink font-bold text-xs flex items-center justify-center text-ink">01</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-semibold text-ink">Masuk Website &amp; Memilih Fotografer</h3>
+                <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                  Klien membuka website Snapzone Agency dan memilih fotografer mitra (<strong>Domo</strong> atau <strong>Bimo</strong>) sesuai kebutuhan dan spesialisasi <em>All In</em>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <div class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-brand border-2 border-ink font-bold text-xs flex items-center justify-center text-ink">02</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-semibold text-ink">Klik Booking Sekarang / WhatsApp &amp; Isi Formulir</h3>
+                <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                  Klik tombol menuju Linktree / WhatsApp Admin, lalu isi <strong>Formulir Pendaftaran Klien</strong> (Nama, Nomor HP, Kategori Layanan, Detail Tanggal/Jam/Lokasi, serta contoh foto referensi jika ada).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <div class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-brand border-2 border-ink font-bold text-xs flex items-center justify-center text-ink">03</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-semibold text-ink">DP Pembayaran (50%) &amp; Eksekusi Lapangan</h3>
+                <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                  Klien membayar <strong>DP 50%</strong> untuk mengamankan jadwal. Tim fotografer dan staf lapangan Snapzone akan mengeksekusi pemotretan sesuai jadwal dan konsep acara.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <div class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-brand border-2 border-ink font-bold text-xs flex items-center justify-center text-ink">04</span>
+              <div>
+                <h3 class="font-serif text-base sm:text-lg font-semibold text-ink">Editing, Revisi &amp; Penyelesaian Pembayaran (50%)</h3>
+                <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                  Fotografer menyerahkan hasil ke agensi (maksimal <strong>1 minggu</strong> setelah pemotretan) untuk proses editing &amp; revisi. Setelah selesai, agensi meminta <strong>pelunasan 50%</strong> sebelum mengirimkan hasil foto final dan menerima <em>feedback</em> kepuasan klien.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a
+              href="https://linktr.ee/snapzoneagency"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="handleLinktreeClick(event)"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-brand text-ink text-sm font-bold rounded-lg border-2 border-ink hover:bg-brandhover transition-colors cursor-pointer shadow-[3px_3px_0px_#111111]"
+            >
+              <span>Mulai Pemesanan di WhatsApp Linktree</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: 1 Bingkai Besar Diagram Alur Pemesanan (Sesuai Halaman 7 Guidebook + Opsi Ganti Gambar) -->
+        <div class="lg:col-span-6">
+          <div class="bg-surface p-4 sm:p-5 rounded-xl border-2 border-ink shadow-[5px_5px_0px_#111111]">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-widest text-ink">Bagan Alur Pemesanan</span>
+              <span class="px-2.5 py-0.5 text-[11px] font-bold bg-brand border border-ink rounded text-ink">Guidebook Hal. 7</span>
+            </div>
+            <!-- Bingkai Alur: Menampilkan gambar custom jika diisi di src="..." bawah ini, atau diagram vektor bawaan -->
+            <div class="w-full overflow-hidden rounded-lg border-2 border-ink bg-[#F3F2EE]">
+              <!-- [GANTI FOTO DI SINI: FOTO ALUR PEMESANAN - Isi src="..." dengan link/path foto alur Anda, lalu hapus class "hidden" pada <img> dan tambahkan class "hidden" pada <svg>] -->
+              <img
+                id="pembelian-flow-img"
+                src=""
+                alt="Foto Alur Pemesanan Snapzone Agency"
+                class="hidden w-full h-auto object-contain"
+              />
+
+              <!-- Diagram SVG Persis seperti Halaman 7 Guidebook Snapzone Agency -->
+              <svg
+                id="pembelian-flow-svg"
+                viewBox="0 0 560 660"
+                class="w-full h-auto block"
+                role="img"
+                aria-label="Diagram Alur Pemesanan Snapzone Agency"
+              >
+                <defs>
+                  <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+                  </marker>
+                </defs>
+
+                <!-- Latar Belakang Diagram -->
+                <rect width="560" height="660" fill="#F3F2EE" />
+
+                <!-- KOLOM KIRI (Turun dari Atas ke Bawah) -->
+                <!-- 1. Masuk Website -->
+                <rect x="35" y="25" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="132.5" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Masuk Website</text>
+                <line x1="132.5" y1="97" x2="132.5" y2="147" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 2. Memilih Fotografer -->
+                <rect x="35" y="153" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="132.5" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Memilih</text>
+                <text x="132.5" y="206" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Fotografer</text>
+                <line x1="132.5" y1="225" x2="132.5" y2="275" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 3. Klik For More & WhatsApp -->
+                <rect x="35" y="281" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="132.5" y="313" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Klik For More</text>
+                <text x="132.5" y="334" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">&amp; WhatsApp</text>
+                <line x1="132.5" y1="353" x2="132.5" y2="403" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 4. Mengisi Formulir -->
+                <rect x="35" y="409" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="132.5" y="441" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Mengisi</text>
+                <text x="132.5" y="462" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Formulir</text>
+                <line x1="132.5" y1="481" x2="132.5" y2="531" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 5. DP Pembayaran (50%) -->
+                <rect x="35" y="537" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="132.5" y="569" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">DP Pembayaran</text>
+                <text x="132.5" y="590" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">(50%)</text>
+
+                <!-- Panah Penghubung Bawah: DP Pembayaran -> Eksekusi Lapangan -->
+                <line x1="230" y1="573" x2="322" y2="573" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- KOLOM KANAN (Naik dari Bawah ke Atas) -->
+                <!-- 6. Eksekusi Lapangan -->
+                <rect x="330" y="537" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="427.5" y="569" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Eksekusi</text>
+                <text x="427.5" y="590" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Lapangan</text>
+                <line x1="427.5" y1="537" x2="427.5" y2="487" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 7. Editing -->
+                <rect x="330" y="409" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="427.5" y="450" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Editing</text>
+                <line x1="427.5" y1="409" x2="427.5" y2="359" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 8. Revisi -->
+                <rect x="330" y="281" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="427.5" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Revisi</text>
+                <line x1="427.5" y1="281" x2="427.5" y2="231" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 9. Penyelesaian Pembayaran -->
+                <rect x="330" y="153" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="427.5" y="185" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Penyelesaian</text>
+                <text x="427.5" y="206" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Pembayaran</text>
+                <line x1="427.5" y1="153" x2="427.5" y2="103" stroke="#111111" stroke-width="2.5" marker-end="url(#flow-arrow)" />
+
+                <!-- 10. Feedback Kepuasan -->
+                <rect x="330" y="25" width="195" height="72" rx="14" fill="#FACC15" stroke="#111111" stroke-width="2" />
+                <text x="427.5" y="57" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Feedback</text>
+                <text x="427.5" y="78" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" fill="#111111">Kepuasan</text>
+              </svg>
+            </div>
+
+            <p class="text-xs text-muted mt-3 leading-relaxed">
+              *Alur resmi berdasarkan <strong>Guidebook Snapzone Agency</strong>: hasil foto diserahkan fotografer ke agensi maksimal 1 minggu setelah pemotretan, diikuti pelunasan 50% sebelum penyerahan file final.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TAMPILAN ABOUT -->
+    <section id="view-about" class="page-section" aria-labelledby="about-heading">
+      <div class="max-w-2xl mx-auto py-8 sm:py-14 px-2 text-center space-y-8">
+        <div class="inline-block px-3.5 py-1 bg-brand border-2 border-ink rounded-full text-xs font-bold uppercase tracking-[0.2em] text-ink">
+          Tentang Kami
+        </div>
+
+        <h2 id="about-heading" class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+          Apa itu Snapzone Agency?
+        </h2>
+
+        <div class="space-y-5 text-base sm:text-lg text-ink/90 leading-relaxed text-left sm:text-center">
+          <p>
+            <strong class="font-semibold text-ink">Snapzone Agency</strong> adalah agensi fotografi kreatif yang berbasis di <strong class="font-semibold text-ink">Magelang, Jawa Tengah</strong>. Kami hadir untuk membantu Anda mengabadikan setiap detik berharga menjadi karya visual yang autentik, hangat, dan penuh cerita.
+          </p>
+          <p class="text-muted text-base">
+            Dengan pendekatan <em>candid documentary storytelling</em> dan komposisi editorial yang kuat, kami melayani berbagai kebutuhan dokumentasi—mulai dari sesi wisuda, potret personal, pasangan &amp; prewedding, dokumentasi acara komunitas, hingga kebutuhan visual komersial merek lokal.
+          </p>
+        </div>
+
+        <!-- 3 Pilar Nilai Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
+          <div class="p-5 bg-surface border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <p class="text-xs font-bold uppercase tracking-wider text-ink mb-1">01 / Pendekatan</p>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-1.5">Natural &amp; Candid</h3>
+            <p class="text-sm text-muted leading-relaxed">Menangkap emosi jujur tanpa pose kaku sehingga setiap bingkai terasa hidup.</p>
+          </div>
+
+          <div class="p-5 bg-surface border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <p class="text-xs font-bold uppercase tracking-wider text-ink mb-1">02 / Fleksibilitas</p>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-1.5">Paket Terjangkau</h3>
+            <p class="text-sm text-muted leading-relaxed">Pilihan sesi fleksibel untuk pelajar, mahasiswa, keluarga, hingga acara skala besar.</p>
+          </div>
+
+          <div class="p-5 bg-surface border-2 border-ink rounded-xl shadow-[3px_3px_0px_#FACC15]">
+            <p class="text-xs font-bold uppercase tracking-wider text-ink mb-1">03 / Operasional</p>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-1.5">Berbasis di Magelang</h3>
+            <p class="text-sm text-muted leading-relaxed">Siap meliput di seluruh area Kota &amp; Kabupaten Magelang serta sekitarnya.</p>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <a
+            href="https://linktr.ee/snapzoneagency"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="handleLinktreeClick(event)"
+            class="inline-flex items-center gap-2 px-7 py-3 bg-brand text-ink text-sm font-bold rounded-lg border-2 border-ink hover:bg-brandhover transition-colors cursor-pointer shadow-[3px_3px_0px_#111111]"
+          >
+            <span>Terhubung dengan Kami di Linktree</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER MINIMALIS ==================== -->
+  <footer class="w-full border-t-2 border-ink bg-surface mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <p class="font-medium text-ink">
+        &copy; <span id="year-now"></span> <span class="font-serif lowercase text-sm font-semibold">snapzone agency</span> — Magelang, Jawa Tengah.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <button onclick="navigateTo('portofolio')" class="hover:text-ink font-medium transition-colors cursor-pointer">Portofolio</button>
+        <button onclick="navigateTo('fotografer')" class="hover:text-ink font-medium transition-colors cursor-pointer">Fotografer</button>
+        <button onclick="navigateTo('pembelian')" class="hover:text-ink font-medium transition-colors cursor-pointer">Pembelian</button>
+        <a
+          href="https://linktr.ee/snapzoneagency"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="handleLinktreeClick(event)"
+          class="px-2.5 py-1 rounded bg-brand border border-ink font-bold text-ink hover:bg-brandhover transition-colors"
+        >
+          linktr.ee/snapzoneagency
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL PORTOFOLIO ==================== -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    onclick="closeLightboxOnBackdrop(event)"
+  >
+    <div class="relative bg-white border-2 border-ink rounded-xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <!-- Header Lightbox -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200">
+        <div>
+          <span id="lightbox-category" class="text-[11px] font-bold uppercase tracking-widest text-muted block">Kategori</span>
+          <h3 id="lightbox-title" class="font-serif text-lg font-semibold text-ink">Judul Karya</h3>
+        </div>
+        <button
+          onclick="closeLightbox()"
+          class="p-2 rounded-lg border border-neutral-300 hover:border-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
+          aria-label="Tutup tampilan penuh"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Gambar Penuh -->
+      <div class="bg-neutral-950 flex items-center justify-center max-h-[68vh] overflow-hidden">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[68vh] w-auto object-contain"
+        />
+      </div>
+
+      <!-- Footer Lightbox & Navigasi Prev/Next -->
+      <div class="px-5 py-3.5 bg-surface flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink">
+        <p id="lightbox-desc" class="text-xs sm:text-sm text-ink/80 max-w-lg">
+          Keterangan foto.
+        </p>
+        <div class="flex items-center gap-2 ml-auto">
+          <button
+            onclick="stepLightbox(-1)"
+            class="px-3 py-1.5 text-xs font-bold bg-white border border-ink rounded-md hover:bg-brand transition-colors cursor-pointer"
+          >
+            &larr; Sebelumnya
+          </button>
+          <button
+            onclick="stepLightbox(1)"
+            class="px-3 py-1.5 text-xs font-bold bg-brand border border-ink rounded-md hover:bg-brandhover transition-colors cursor-pointer"
+          >
+            Berikutnya &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI LINKTREE ==================== -->
+  <div
+    id="linktree-toast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-ink text-white p-4 rounded-xl shadow-xl border-2 border-brand"
+  >
+    <div class="flex items-start justify-between gap-3">
+      <div class="space-y-1.5">
+        <p class="text-xs uppercase tracking-widest text-brand font-bold">Menghubungkan ke Linktree / WhatsApp</p>
+        <p class="text-sm leading-snug">
+          Membuka <strong>linktr.ee/snapzoneagency</strong> di tab baru. Jika tidak terbuka otomatis, klik tombol di bawah:
+        </p>
+        <div class="pt-1 flex items-center gap-2">
+          <a
+            href="https://linktr.ee/snapzoneagency"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-brand text-ink text-xs font-bold rounded-md hover:bg-brandhover transition-colors"
+          >
+            <span>Buka Linktree Sekarang</span>
+            <span>&nearr;</span>
+          </a>
+          <button
+            onclick="hideLinktreeToast()"
+            class="px-2.5 py-1.5 text-xs text-neutral-300 hover:text-white cursor-pointer"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+  <script>
+    // Tautan tujuan tombol "Hubungi Kami" & "Booking Sekarang"
+    const LINKTREE_URL = "https://linktr.ee/snapzoneagency";
+
+    // Data Tim Fotografer Snapzone Agency (Domo & Bimo)
+    const photographers = [
+      {
+        name: "Domo — Spesialis: ALL IN",
+        price: "Rp 450.000 / sesi",
+        exp: "3+ Tahun — Dokumentasi Event, Portrait, Street & Wisuda Magelang",
+        photoAttr: "data-photo-domo",
+        journey: [
+          "Berawal dari sekadar ketertarikan dan hobi, saya mulai mendalami fotografi lewat pembelajaran di sekolah jurusan multimedia.",
+          "hingga akhirnya melihat peluang untuk menjadikannya sebuah bisnis freelance.",
+          "Saya dimaz, fotografi antusias. Saya memiliki style foto yang sangat fleksible dan dapat menyesuaikan keinginan klien! ",
+          "Mulai dari style classic, environmental, candid, lifestyle, surealis, strobist, grunge, hingga experimental dan lainnya."
+        ]
+      },
+      {
+        name: "Bimo — Spesialis: ALL IN",
+        price: "Rp 550.000 / sesi",
+        exp: "4+ Tahun — Prewedding, Couple Session, Yearbook & Event Magelang",
+        photoAttr: "data-photo-bimo",
+        journey: [
+          "Bagi saya, fotografi adalah cara sederhana untuk menyimpan hal-hal yang mungkin hanya terjadi sekali. Tentang cahaya yang jatuh di tempat yang tepat, momen yang datang tanpa direncanakan, hingga sudut pandang yang sering kali luput dari perhatian.",
+          "Lewat lensa, saya mencoba melihat dunia sedikit lebih dekat, menemukan cerita di balik hal-hal sederhana, dan mengabadikan dalam sebuah bingkai.",
+          "Sebab terkadang, sebuah foto tidak hanya menyimpan apa yang pernah terlihat, tetapi juga mengingatkan kita pada apa yang pernah terasa.",
+          "Sebuah perjalanan kecil dalam merekam waktu, menemukan cerita, dan merayakan setiap momen melalui lensa."
+        ]
+      }
+    ];
+
+    // State Navigasi, Lightbox & Toast
+    let currentLightboxIndex = 0;
+    let toastTimer = null;
+
+    function navigateTo(pageId) {
+      const targetSection = document.getElementById(`view-${pageId}`);
+      if (!targetSection) return;
+
+      document.querySelectorAll('.page-section').forEach((section) => {
+        section.classList.remove('active');
+      });
+      targetSection.classList.add('active');
+
+      document.querySelectorAll('.nav-item[data-nav]').forEach((navBtn) => {
+        if (navBtn.getAttribute('data-nav') === pageId) {
+          navBtn.classList.add('active-nav');
+        } else {
+          navBtn.classList.remove('active-nav');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handler Linktree ("Hubungi Kami" & "Booking Sekarang")
+    function handleLinktreeClick(event) {
+      showLinktreeToast(LINKTREE_URL);
+    }
+
+    function showLinktreeToast(url) {
+      const toast = document.getElementById('linktree-toast');
+      if (!toast) return;
+
+      const link = toast.querySelector('a');
+      if (link && url) {
+        link.href = url;
+      }
+
+      toast.classList.remove('hidden');
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+
+      toastTimer = setTimeout(() => {
+        hideLinktreeToast();
+      }, 6000);
+    }
+
+    function hideLinktreeToast() {
+      const toast = document.getElementById('linktree-toast');
+      if (toast) {
+        toast.classList.add('hidden');
+      }
+    }
+
+    // Switcher Profil Fotografer (Domo & Bimo)
+    function selectPhotographer(index) {
+      const data = photographers[index];
+      if (!data) return;
+
+      const photoEl = document.getElementById('pg-photo');
+      if (photoEl) {
+        const customSrc = photoEl.getAttribute(data.photoAttr);
+        if (customSrc) photoEl.src = customSrc;
+      }
+
+      document.getElementById('pg-name').textContent = data.name;
+      document.getElementById('pg-price').textContent = data.price;
+      document.getElementById('pg-exp').textContent = data.exp;
+
+      document.getElementById('pg-journey-1').innerHTML = `<strong class="font-bold text-ink">Journey:</strong> ${data.journey[0]}`;
+      document.getElementById('pg-journey-2').textContent = data.journey[1];
+      document.getElementById('pg-journey-3').textContent = data.journey[2];
+      document.getElementById('pg-journey-4').textContent = data.journey[3];
+
+      document.querySelectorAll('.pg-tab-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.add('bg-brand', 'text-ink', 'border', 'border-ink');
+          btn.classList.remove('hover:bg-surface');
+        } else {
+          btn.classList.remove('bg-brand', 'border', 'border-ink');
+          btn.classList.add('text-ink', 'hover:bg-surface');
+        }
+      });
+    }
+
+    // Ambil daftar foto langsung dari elemen HTML agar perubahan src di HTML otomatis terbaca di Lightbox
+    function getPortfolioCards() {
+      return Array.from(document.querySelectorAll('#portfolio-grid .porto-card'));
+    }
+
+    // Kontrol Lightbox Modal
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightboxContent() {
+      const cards = getPortfolioCards();
+      const card = cards[currentLightboxIndex];
+      if (!card) return;
+
+      const imgEl = card.querySelector('img');
+      const title = card.getAttribute('data-title') || '';
+      const category = card.getAttribute('data-category') || '';
+      const location = card.getAttribute('data-location') || '';
+      const desc = card.getAttribute('data-desc') || '';
+
+      document.getElementById('lightbox-img').src = imgEl ? imgEl.src : '';
+      document.getElementById('lightbox-img').alt = title;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-category').textContent = `${category} • ${location}`;
+      document.getElementById('lightbox-desc').textContent = desc;
+    }
+
+    function stepLightbox(direction) {
+      const total = getPortfolioCards().length;
+      if (total === 0) return;
+      currentLightboxIndex = (currentLightboxIndex + direction + total) % total;
+      updateLightboxContent();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxOnBackdrop(event) {
+      if (event.target.id === 'lightbox-modal') {
+        closeLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal.classList.contains('hidden')) return;
+
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-now').textContent = new Date().getFullYear();
+      selectPhotographer(0);
+    });
+  </script>
+</body>
+</html>
